@@ -180,7 +180,7 @@ public class PlayerCuriosInventoryScreenHandler extends AbstractInventoryScreenH
 		// Slots de Curios del jugador objetivo (página actual)
 		for (int row = 0; row < contentRows; row++) {
 			for (int col = 0; col < COLUMNS; col++) {
-				this.addSlot(new Slot(this.content, col + row * COLUMNS, 8 + col * SLOT_SIZE, 18 + row * SLOT_SIZE));
+				this.addSlot(new Slot(this.content, col + row * COLUMNS, 8 + col * SLOT_SIZE, 18 + row * SLOT_SIZE/*? >= 26.4 {*/, Slot.Section.CONTAINER /*? } */));
 			}
 		}
 
@@ -189,20 +189,20 @@ public class PlayerCuriosInventoryScreenHandler extends AbstractInventoryScreenH
 		for (int row = 0; row < PLAYER_INVENTORY_ROWS; row++) {
 			for (int col = 0; col < COLUMNS; col++) {
 				this.addSlot(new Slot(this.viewer.getInventory(), col + row * COLUMNS + COLUMNS,
-						8 + col * SLOT_SIZE, 103 + row * SLOT_SIZE + yOffset));
+						8 + col * SLOT_SIZE, 103 + row * SLOT_SIZE + yOffset/*? >= 26.4 {*/, Slot.Section.CONTAINER /*? } */));
 			}
 		}
 		for (int col = 0; col < HOTBAR_SLOTS; col++) {
-			this.addSlot(new Slot(this.viewer.getInventory(), col, 8 + col * SLOT_SIZE, 161 + yOffset));
+			this.addSlot(new Slot(this.viewer.getInventory(), col, 8 + col * SLOT_SIZE, 161 + yOffset/*? >= 26.4 {*/, Slot.Section.CONTAINER /*? } */));
 		}
 
 		// Última fila en modo paginado: únicamente 2 papeles (extremo izquierdo y derecho)
 		if (this.paged) {
 			final int navY = 18 + (this.menuRows - 1) * SLOT_SIZE;
 			this.prevButtonSlotIndex = this.slots.size();
-			this.addSlot(new Slot(this.navButtons, 0, 8, navY));
+			this.addSlot(new Slot(this.navButtons, 0, 8, navY/*? >= 26.4 {*/, Slot.Section.CONTAINER /*? } */));
 			this.nextButtonSlotIndex = this.slots.size();
-			this.addSlot(new Slot(this.navButtons, 1, 8 + (COLUMNS - 1) * SLOT_SIZE, navY));
+			this.addSlot(new Slot(this.navButtons, 1, 8 + (COLUMNS - 1) * SLOT_SIZE, navY/*? >= 26.4 {*/, Slot.Section.CONTAINER /*? } */));
 		}
 	}
 

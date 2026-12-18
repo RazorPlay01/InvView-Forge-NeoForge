@@ -14,7 +14,7 @@ pluginManagement {
 
 plugins {
 	id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-	id("dev.kikugie.stonecutter") version "0.9.2"
+	id("dev.kikugie.stonecutter") version "0.10.1"
 }
 
 stonecutter {
@@ -22,6 +22,7 @@ stonecutter {
 		fun match(version: String, vararg loaders: String) =
 			loaders.forEach { version("$version-$it", version).buildscript = getBuildscript(it, version) }
 
+		match("26.4", "neoforge")
 		match("26.3", "neoforge")
 		match("26.2", "neoforge")
 		match("26.1.2", "neoforge")

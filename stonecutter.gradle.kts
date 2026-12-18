@@ -1,7 +1,6 @@
 @file:OptIn(dev.kikugie.stonecutter.StonecutterExperimentalAPI::class)
 
 plugins {
-	alias(libs.plugins.stonecutter)
 	alias(libs.plugins.dotenv)
 	alias(libs.plugins.fabric.loom).apply(false)
 	alias(libs.plugins.fabric.loom.remap).apply(false)
@@ -30,12 +29,12 @@ tasks.register("runActiveServer") {
 
 stonecutter parameters {
 	constants.match(current.project.substringAfterLast('-'), "fabric", "neoforge", "forge")
-	swaps["mod_version"] = "\"${properties.get<String>("mod.version")}\";"
-	swaps["mod_id"] = "\"${properties.get<String>("mod.id")}\";"
-	swaps["mod_name"] = "\"${properties.get<String>("mod.name")}\";"
-	swaps["mod_group"] = "\"${properties.get<String>("mod.group")}\";"
+	swaps["mod_version"] = "\"${properties.getAs<String>("mod.version")}\";"
+	swaps["mod_id"] = "\"${properties.getAs<String>("mod.id")}\";"
+	swaps["mod_name"] = "\"${properties.getAs<String>("mod.name")}\";"
+	swaps["mod_group"] = "\"${properties.getAs<String>("mod.group")}\";"
 	swaps["minecraft"] = "\"${current.version}\";"
-	constants["release"] = properties.get<String>("mod.id") != "modtemplate"
+	constants["release"] = properties.getAs<String>("mod.id") != "modtemplate"
 }
 
 for (version in stonecutter.versions.map { it.version }.distinct()) tasks.register("publish$version") {

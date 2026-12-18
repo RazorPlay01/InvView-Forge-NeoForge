@@ -35,7 +35,7 @@ public class InvViewCommands {
 		*///?}
 		//? >1.21.1{
 		var viewCommand = Commands.literal("view")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+				.requires(Commands.hasPermission(/*? >= 26.4 {*/new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER) /*? } else { */ /*Commands.LEVEL_GAMEMASTERS*/ /*? } */));
 		//?}
 
 		for (InventoryProvider provider : InventoryProviderRegistry.getAllProviders()) {

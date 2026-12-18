@@ -28,19 +28,19 @@ public class PlayerInventoryScreenHandler extends AbstractInventoryScreenHandler
 		// Añadir slots del inventario del objetivo
 		for (int row = 0; row < TARGET_INVENTORY_ROWS; ++row) {
 			for (int column = 0; column < TARGET_INVENTORY_COLUMNS; ++column) {
-				this.addSlot(new Slot(targetPlayer.getInventory(), column + row * TARGET_INVENTORY_COLUMNS, 8 + column * SLOT_SIZE, 18 + row * SLOT_SIZE));
+				this.addSlot(new Slot(targetPlayer.getInventory(), column + row * TARGET_INVENTORY_COLUMNS, 8 + column * SLOT_SIZE, 18 + row * SLOT_SIZE/*? >= 26.4 {*/, Slot.Section.CONTAINER /*? } */));
 			}
 		}
 
 		// Añadir slots del inventario del espectador
 		for (int row = 0; row < PLAYER_INVENTORY_ROWS; ++row) {
 			for (int column = 0; column < PLAYER_INVENTORY_COLUMNS; ++column) {
-				this.addSlot(new Slot(viewer.getInventory(), column + row * PLAYER_INVENTORY_COLUMNS + 9, 8 + column * SLOT_SIZE, PLAYER_INVENTORY_Y_OFFSET + row * SLOT_SIZE));
+				this.addSlot(new Slot(viewer.getInventory(), column + row * PLAYER_INVENTORY_COLUMNS + 9, 8 + column * SLOT_SIZE, PLAYER_INVENTORY_Y_OFFSET + row * SLOT_SIZE/*? >= 26.4 {*/, Slot.Section.CONTAINER /*? } */));
 			}
 		}
 
 		for (int column = 0; column < HOTBAR_SLOT_COUNT; ++column) {
-			this.addSlot(new Slot(viewer.getInventory(), column, 8 + column * SLOT_SIZE, HOTBAR_Y_OFFSET));
+			this.addSlot(new Slot(viewer.getInventory(), column, 8 + column * SLOT_SIZE, HOTBAR_Y_OFFSET/*? >= 26.4 {*/, Slot.Section.CONTAINER /*? } */));
 		}
 	}
 

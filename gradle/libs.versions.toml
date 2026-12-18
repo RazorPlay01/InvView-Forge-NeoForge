@@ -1,9 +1,9 @@
 [versions]
-stonecutter = "0.9.2"
+stonecutter = "0.10.1"
 stonecutter-postprocess = "2.1-beta.8"
 mod-publish = "2.1.1"
 dotenv-gradle = "4.0.0"
-fabric-loom = "1.16-SNAPSHOT"
+fabric-loom = "1.19-SNAPSHOT"
 neoforge-moddev = "2.0.147"
 foojay = "1.0.0"
 devtools-ksp = "2.2.10-2.0.2"

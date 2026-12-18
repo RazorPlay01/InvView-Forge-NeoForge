@@ -32,7 +32,7 @@ public class PlayerEnderChestScreenHandler extends AbstractInventoryScreenHandle
 		// Añadir slots del Ender Chest
 		for (int row = 0; row < rows; row++) {
 			for (int col = 0; col < 9; col++) {
-				this.addSlot(new Slot(targetPlayer.getEnderChestInventory(), col + row * 9, 8 + col * 18, 18 + row * 18));
+				this.addSlot(new Slot(targetPlayer.getEnderChestInventory(), col + row * 9, 8 + col * 18, 18 + row * 18/*? >= 26.4 {*/, Slot.Section.CONTAINER /*? } */));
 			}
 		}
 
@@ -40,12 +40,12 @@ public class PlayerEnderChestScreenHandler extends AbstractInventoryScreenHandle
 		int yOffset = (rows - 4) * 18;
 		for (int row = 0; row < 3; row++) {
 			for (int col = 0; col < 9; col++) {
-				this.addSlot(new Slot(viewer.getInventory(), col + row * 9 + 9, 8 + col * 18, 103 + row * 18 + yOffset));
+				this.addSlot(new Slot(viewer.getInventory(), col + row * 9 + 9, 8 + col * 18, 103 + row * 18 + yOffset/*? >= 26.4 {*/, Slot.Section.CONTAINER /*? } */));
 			}
 		}
 
 		for (int col = 0; col < 9; col++) {
-			this.addSlot(new Slot(viewer.getInventory(), col, 8 + col * 18, 161 + yOffset));
+			this.addSlot(new Slot(viewer.getInventory(), col, 8 + col * 18, 161 + yOffset/*? >= 26.4 {*/, Slot.Section.CONTAINER /*? } */));
 		}
 	}
 
